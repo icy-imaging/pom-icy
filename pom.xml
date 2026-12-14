@@ -1149,8 +1149,6 @@
                             <skip>true</skip>
                         </configuration>
                     </plugin>
-                    <!-- Source required by Central -->
-
                     <!-- Javadoc required by Central -->
                     <plugin>
                         <artifactId>maven-javadoc-plugin</artifactId>
@@ -1187,6 +1185,10 @@
             </build>
 
             <distributionManagement>
+                <repository>
+                    <id>central</id>
+                    <url>https://central.sonatype.com/repository/maven-releases/</url>
+                </repository>
                 <snapshotRepository>
                     <id>central.snapshots</id>
                     <url>https://central.sonatype.com/repository/maven-snapshots/</url>
@@ -1195,14 +1197,21 @@
         </profile>
     </profiles>
 
-    <repositories>
-        <!-- Central first to prevent from searching through every other repository for each dependency (faster) -->
-        <repository>
+    <pluginRepositories>
+        <pluginRepository>
             <id>central</id>
             <name>Maven Central</name>
             <url>https://repo.maven.apache.org/maven2/</url>
-        </repository>
-        <repository>
+            <releases>
+                <enabled>true</enabled>
+                <updatePolicy>daily</updatePolicy>
+                <checksumPolicy>fail</checksumPolicy>
+            </releases>
+            <snapshots>
+                <enabled>false</enabled>
+            </snapshots>
+        </pluginRepository>
+        <pluginRepository>
             <id>central.snapshots</id>
             <name>Maven Central - Snapshots</name>
             <url>https://central.sonatype.com/repository/maven-snapshots/</url>
@@ -1211,19 +1220,67 @@
             </releases>
             <snapshots>
                 <enabled>true</enabled>
+                <updatePolicy>always</updatePolicy>
+                <checksumPolicy>ignore</checksumPolicy>
+            </snapshots>
+        </pluginRepository>
+    </pluginRepositories>
+
+    <repositories>
+        <!-- Central first to prevent from searching through every other repository for each dependency (faster) -->
+        <repository>
+            <id>central</id>
+            <name>Maven Central</name>
+            <url>https://repo.maven.apache.org/maven2/</url>
+            <releases>
+                <enabled>true</enabled>
+                <updatePolicy>daily</updatePolicy>
+                <checksumPolicy>fail</checksumPolicy>
+            </releases>
+            <snapshots>
+                <enabled>false</enabled>
             </snapshots>
         </repository>
 
         <!-- Every custom / self-hosted artifact repository required by Icy (must be called AFTER Central!) -->
         <repository>
-            <id>scijava-public</id>
+            <id>scijava.releases</id>
             <name>SciJava</name>
-            <url>https://maven.scijava.org/repository/public/</url>
+            <url>https://maven.scijava.org/repository/releases/</url>
+            <releases>
+                <enabled>true</enabled>
+                <updatePolicy>daily</updatePolicy>
+                <checksumPolicy>fail</checksumPolicy>
+            </releases>
+            <snapshots>
+                <enabled>false</enabled>
+            </snapshots>
         </repository>
         <repository>
-            <id>ome-repo</id>
+            <id>scijava.thirdparty</id>
+            <name>SciJava Thirdparty</name>
+            <url>https://maven.scijava.org/repository/thirdparty/</url>
+            <releases>
+                <enabled>true</enabled>
+                <updatePolicy>daily</updatePolicy>
+                <checksumPolicy>fail</checksumPolicy>
+            </releases>
+            <snapshots>
+                <enabled>false</enabled>
+            </snapshots>
+        </repository>
+        <repository>
+            <id>ome.releases</id>
             <name>OME repository</name>
             <url>https://artifacts.openmicroscopy.org/artifactory/ome.releases/</url>
+            <releases>
+                <enabled>true</enabled>
+                <updatePolicy>daily</updatePolicy>
+                <checksumPolicy>fail</checksumPolicy>
+            </releases>
+            <snapshots>
+                <enabled>false</enabled>
+            </snapshots>
         </repository>
         <!--<repository>
             <id>netbeans</id>
@@ -1234,6 +1291,41 @@
             <id>jogamp</id>
             <name>JogAmp</name>
             <url>https://jogamp.org/deployment/maven/</url>
+            <releases>
+                <enabled>true</enabled>
+                <updatePolicy>daily</updatePolicy>
+                <checksumPolicy>fail</checksumPolicy>
+            </releases>
+            <snapshots>
+                <enabled>false</enabled>
+            </snapshots>
+        </repository>
+
+        <repository>
+            <id>central.snapshots</id>
+            <name>Maven Central - Snapshots</name>
+            <url>https://central.sonatype.com/repository/maven-snapshots/</url>
+            <releases>
+                <enabled>false</enabled>
+            </releases>
+            <snapshots>
+                <enabled>true</enabled>
+                <updatePolicy>always</updatePolicy>
+                <checksumPolicy>ignore</checksumPolicy>
+            </snapshots>
+        </repository>
+        <repository>
+            <id>scijava.snapshots</id>
+            <name>SciJava</name>
+            <url>https://maven.scijava.org/repository/snapshots/</url>
+            <releases>
+                <enabled>false</enabled>
+            </releases>
+            <snapshots>
+                <enabled>true</enabled>
+                <updatePolicy>always</updatePolicy>
+                <checksumPolicy>ignore</checksumPolicy>
+            </snapshots>
         </repository>
     </repositories>
 </project>
